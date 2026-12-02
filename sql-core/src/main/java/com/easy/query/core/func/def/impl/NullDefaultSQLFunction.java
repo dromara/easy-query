@@ -25,7 +25,7 @@ public class NullDefaultSQLFunction extends AbstractExpressionSQLFunction {
     @Override
     public String sqlSegment(TableAvailable defaultTable) {
         Iterable<String> params = EasyCollectionUtil.select(columnExpressions, (t, i) -> "{" + i + "}");
-        return String.format("IFNULL(%s)", String.join(",", params));
+        return "IFNULL(" + String.join(",", params) + ")";
     }
 
     @Override

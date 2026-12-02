@@ -28,7 +28,7 @@ public class ConcatSQLFunction extends AbstractExpressionSQLFunction {
     @Override
     public String sqlSegment(TableAvailable defaultTable) {
         Iterable<String> params = EasyCollectionUtil.select(columnExpressions, (t, i) -> "{" + i + "}");
-        return String.format("CONCAT(%s)", String.join(",", params));
+        return "CONCAT(" + String.join(",", params) + ")";
     }
 
     @Override

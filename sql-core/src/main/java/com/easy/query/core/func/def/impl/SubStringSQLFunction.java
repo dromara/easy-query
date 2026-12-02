@@ -45,7 +45,7 @@ public class SubStringSQLFunction extends AbstractSubStringExpressionSQLFunction
     public String sqlSegment(TableAvailable defaultTable) {
 
         Iterable<String> params = EasyCollectionUtil.select(columnExpressions, (t, i) -> "{" + i + "}");
-        return String.format("SUBSTR(%s)", String.join(",", params));
+        return "SUBSTR(" + String.join(",", params) + ")";
     }
 
     @Override

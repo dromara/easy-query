@@ -24,7 +24,7 @@ public class TrimStartSQLFunction extends AbstractExpressionSQLFunction {
     @Override
     public String sqlSegment(TableAvailable defaultTable) {
         Iterable<String> params = EasyCollectionUtil.select(columnExpressions, (t, i) -> "{" + i + "}");
-        return String.format("LTRIM(%s)", String.join(",", params));
+        return "LTRIM(" + String.join(",", params) + ")";
     }
 
     @Override

@@ -25,7 +25,7 @@ public class LengthSQLFunction extends AbstractExpressionSQLFunction{
     @Override
     public String sqlSegment(TableAvailable defaultTable) {
         Iterable<String> params = EasyCollectionUtil.select(columnExpressions, (t, i) -> "{" + i + "}");
-        return String.format("CHAR_LENGTH(%s)", String.join(",", params));
+        return "CHAR_LENGTH(" + String.join(",", params) + ")";
     }
 
     @Override

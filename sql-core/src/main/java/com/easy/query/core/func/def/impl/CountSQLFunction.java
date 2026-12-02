@@ -33,9 +33,9 @@ public class CountSQLFunction extends AbstractWithValueOrDefaultExpressionSQLFun
         }
         Iterable<String> params = EasyCollectionUtil.select(columnExpressions, (t, i) -> "{" + i + "}");
         if (distinct) {
-            return String.format("COUNT(DISTINCT %s)", String.join(",", params));
+            return "COUNT(DISTINCT " + String.join(",", params) + ")";
         }
-        return String.format("COUNT(%s)", String.join(",", params));
+        return "COUNT(" + String.join(",", params) + ")";
     }
 
     @Override

@@ -25,7 +25,7 @@ public class MinSQLFunction extends AbstractExpressionSQLFunction{
     @Override
     public String sqlSegment(TableAvailable defaultTable) {
         Iterable<String> params = EasyCollectionUtil.select(columnExpressions, (t, i) -> "{" + i + "}");
-        return String.format("MIN(%s)", String.join(",", params));
+        return "MIN(" + String.join(",", params) + ")";
     }
 
     @Override

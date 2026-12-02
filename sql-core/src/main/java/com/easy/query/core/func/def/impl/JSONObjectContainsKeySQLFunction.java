@@ -27,8 +27,8 @@ public class JSONObjectContainsKeySQLFunction extends AbstractExpressionSQLFunct
     @Override
     public String sqlSegment(TableAvailable defaultTable) {
         List<ColumnExpression> jsonKeyExpressions = columnExpressions.subList(1, columnExpressions.size());
-        Iterable<String> params = EasyCollectionUtil.select(jsonKeyExpressions, (t, i) -> "{" + i+1 + "}");
-        return String.format("JSON_CONTAINS_PATH({0}, 'one', '$.%s')", String.join(".", params));
+        Iterable<String> params = EasyCollectionUtil.select(jsonKeyExpressions, (t, i) -> "{" + (i + 1) + "}");
+        return "JSON_CONTAINS_PATH({0}, 'one', '$." + String.join(".", params) + "')";
     }
 
     @Override

@@ -24,7 +24,7 @@ public class ToUpperSQLFunction extends AbstractExpressionSQLFunction{
     @Override
     public String sqlSegment(TableAvailable defaultTable) {
         Iterable<String> params = EasyCollectionUtil.select(columnExpressions, (t, i) -> "{" + i + "}");
-        return String.format("UPPER(%s)", String.join(",", params));
+        return "UPPER(" + String.join(",", params) + ")";
     }
 
     @Override

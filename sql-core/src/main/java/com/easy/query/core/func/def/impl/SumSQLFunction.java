@@ -25,9 +25,9 @@ public class SumSQLFunction extends AbstractWithValueOrDefaultExpressionSQLFunct
     public String sqlSegment(TableAvailable defaultTable) {
         Iterable<String> params = EasyCollectionUtil.select(columnExpressions, (t, i) -> "{" + i + "}");
         if (distinct) {
-            return String.format("SUM(DISTINCT %s)", String.join(",", params));
+            return "SUM(DISTINCT " + String.join(",", params) + ")";
         }
-        return String.format("SUM(%s)", String.join(",", params));
+        return "SUM(" + String.join(",", params) + ")";
     }
 
     @Override

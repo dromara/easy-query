@@ -30,8 +30,8 @@ public class JSONArrayByIndexSQLFunction extends AbstractExpressionSQLFunction {
             throw new IllegalArgumentException("JSONArrayByIndexSQLFunction columns size != 2");
         }
         List<ColumnExpression> jsonKeyExpressions = columnExpressions.subList(1, columnExpressions.size());
-        Iterable<String> params = EasyCollectionUtil.select(jsonKeyExpressions, (t, i) -> "{" + i+1 + "}");
-        return String.format("JSON_UNQUOTE(JSON_EXTRACT({0},'$[%s]'))", String.join(".", params));
+        Iterable<String> params = EasyCollectionUtil.select(jsonKeyExpressions, (t, i) -> "{" + (i + 1) + "}");
+        return "JSON_UNQUOTE(JSON_EXTRACT({0},'$[" + String.join(".", params) + "]'))";
     }
 
     @Override

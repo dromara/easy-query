@@ -26,9 +26,9 @@ public class AvgSQLFunction extends AbstractWithValueOrDefaultExpressionSQLFunct
 
         Iterable<String> params = EasyCollectionUtil.select(columnExpressions, (t, i) -> "{" + i + "}");
         if (distinct) {
-            return String.format("AVG(DISTINCT %s)", String.join(",", params));
+            return "AVG(DISTINCT " + String.join(",", params) + ")";
         }
-        return String.format("AVG(%s)", String.join(",", params));
+        return "AVG(" + String.join(",", params) + ")";
     }
 
     @Override

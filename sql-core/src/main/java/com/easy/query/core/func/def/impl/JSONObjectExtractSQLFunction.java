@@ -27,8 +27,8 @@ public class JSONObjectExtractSQLFunction extends AbstractExpressionSQLFunction 
     @Override
     public String sqlSegment(TableAvailable defaultTable) {
         List<ColumnExpression> jsonKeyExpressions = columnExpressions.subList(1, columnExpressions.size());
-        Iterable<String> params = EasyCollectionUtil.select(jsonKeyExpressions, (t, i) -> "{" + i+1 + "}");
-        return String.format("JSON_EXTRACT({0}, '$.%s')", String.join(".", params));
+        Iterable<String> params = EasyCollectionUtil.select(jsonKeyExpressions, (t, i) -> "{" + (i + 1) + "}");
+        return "JSON_EXTRACT({0}, '$." + String.join(".", params) + "')";
     }
 
     @Override

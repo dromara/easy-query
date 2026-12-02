@@ -25,7 +25,7 @@ public class MaxSQLFunction extends AbstractExpressionSQLFunction{
     @Override
     public String sqlSegment(TableAvailable defaultTable) {
         Iterable<String> params = EasyCollectionUtil.select(columnExpressions, (t, i) -> "{" + i + "}");
-        return String.format("MAX(%s)", String.join(",", params));
+        return "MAX(" + String.join(",", params) + ")";
     }
 
     @Override
