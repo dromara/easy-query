@@ -137,6 +137,7 @@ public class SpringBootStarterBuilder {
                     builder.setDeleteThrowError(easyQueryProperties.getDeleteThrow());
                     builder.setInsertStrategy(easyQueryProperties.getInsertStrategy());
                     builder.setUpdateStrategy(easyQueryProperties.getUpdateStrategy());
+                    builder.setTrackMode(easyQueryProperties.getTrackMode());
                     builder.setMaxShardingQueryLimit(easyQueryProperties.getMaxShardingQueryLimit());
                     builder.setExecutorMaximumPoolSize(easyQueryProperties.getExecutorMaximumPoolSize());
                     builder.setExecutorCorePoolSize(easyQueryProperties.getExecutorCorePoolSize());

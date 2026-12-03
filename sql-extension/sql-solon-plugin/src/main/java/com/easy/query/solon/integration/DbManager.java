@@ -154,6 +154,7 @@ public class DbManager {
                     builder.setDeleteThrowError(solonEasyQueryProperties.getDeleteThrow());
                     builder.setInsertStrategy(solonEasyQueryProperties.getInsertStrategy());
                     builder.setUpdateStrategy(solonEasyQueryProperties.getUpdateStrategy());
+                    builder.setTrackMode(solonEasyQueryProperties.getTrackMode());
                     builder.setMaxShardingQueryLimit(solonEasyQueryProperties.getMaxShardingQueryLimit());
                     builder.setExecutorMaximumPoolSize(solonEasyQueryProperties.getExecutorMaximumPoolSize());
                     builder.setExecutorCorePoolSize(solonEasyQueryProperties.getExecutorCorePoolSize());

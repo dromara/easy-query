@@ -289,6 +289,7 @@ public class AutoTrackSaveProvider extends AbstractSaveProvider {
                 }
             } else {
                 columnMetadata.getSetterCaller().call(currentEntity, sourceValue);
+                markModifiedIfUnloaded(currentEntity, key);
             }
         }
     }

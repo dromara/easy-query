@@ -154,6 +154,7 @@ public abstract class AbstractSaveProvider implements SaveProvider {
                         throw new EasyQueryInvalidOperationException("relation value not equals,entity:[" + EasyClassUtil.getInstanceSimpleName(targetEntity) + "],property:[" + target + "],value:[" + currentValue + "],should:[" + selfValue + "]. Current OwnershipPolicy does not allow reassignment.");
                     }
                 }
+                markModifiedIfUnloaded(targetEntity, target);
             }
         } else if (targetValueType == TargetValueTypeEnum.AGGREGATE_ROOT) {
             String[] selfPropertiesOrPrimary = navigateMetadata.getSelfPropertiesOrPrimary();
@@ -177,6 +178,7 @@ public abstract class AbstractSaveProvider implements SaveProvider {
                         throw new EasyQueryInvalidOperationException("relation value not equals,entity:[" + EasyClassUtil.getInstanceSimpleName(selfEntity) + "],property:[" + self + "],value:[" + currentValue + "],should:[" + targetValue + "]. Current OwnershipPolicy does not allow reassignment.");
                     }
                 }
+                markModifiedIfUnloaded(selfEntity, self);
             }
         } else {
             throw new EasyQueryInvalidOperationException("save not support target value type:" + targetValueType);
@@ -191,6 +193,7 @@ public abstract class AbstractSaveProvider implements SaveProvider {
                 String target = targetPropertiesOrPrimary[i];
                 ColumnMetadata targetColumn = targetEntityMetadata.getColumnNotNull(target);
                 targetColumn.getSetterCaller().call(targetEntity, null);
+                markModifiedIfUnloaded(targetEntity, target);
             }
         } else if (targetValueType == TargetValueTypeEnum.AGGREGATE_ROOT) {
             String[] selfPropertiesOrPrimary = navigateMetadata.getSelfPropertiesOrPrimary();
@@ -198,9 +201,17 @@ public abstract class AbstractSaveProvider implements SaveProvider {
                 String self = selfPropertiesOrPrimary[i];
                 ColumnMetadata selfColumn = selfEntityMetadata.getColumnNotNull(self);
                 selfColumn.getSetterCaller().call(selfEntity, null);
+                markModifiedIfUnloaded(selfEntity, self);
             }
         } else {
             throw new EasyQueryInvalidOperationException("save not support target value type:" + targetValueType);
+        }
+    }
+
+    protected void markModifiedIfUnloaded(Object entity, String propertyName) {
+        EntityState entityState = currentTrackContext.getTrackEntityState(entity);
+        if (entityState != null && !entityState.isColumnLoaded(propertyName)) {
+            entityState.markModified(propertyName);
         }
     }
 

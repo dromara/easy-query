@@ -14,12 +14,20 @@ public class EntityValueState {
     private final ColumnMetadata columnMetadata;
     private final Object original;
     private final Object current;
+    private final boolean loaded;
+    private final boolean explicitlyModified;
     private Boolean isChange;
 
     public EntityValueState(ColumnMetadata columnMetadata, Object original, Object current) {
+        this(columnMetadata, original, current, true, false);
+    }
+
+    public EntityValueState(ColumnMetadata columnMetadata, Object original, Object current, boolean loaded, boolean explicitlyModified) {
         this.columnMetadata = columnMetadata;
         this.original = original;
         this.current = current;
+        this.loaded = loaded;
+        this.explicitlyModified = explicitlyModified;
     }
 
     public String getProperty() {
@@ -52,6 +60,12 @@ public class EntityValueState {
     }
 
     private boolean notChanged0() {
+        if (explicitlyModified) {
+            return false;
+        }
+        if (!loaded) {
+            return true;
+        }
         if (original == null && current == null) {
             return true;
         }

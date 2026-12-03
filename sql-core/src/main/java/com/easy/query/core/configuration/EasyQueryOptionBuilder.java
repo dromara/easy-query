@@ -5,6 +5,7 @@ import com.easy.query.core.enums.IncludeLimitModeEnum;
 import com.easy.query.core.enums.SQLExecuteStrategyEnum;
 import com.easy.query.core.enums.SelectAutoIncludeTableEnum;
 import com.easy.query.core.enums.ShardingQueryInTransactionEnum;
+import com.easy.query.core.enums.TrackModeEnum;
 import com.easy.query.core.enums.sharding.ConnectionModeEnum;
 
 /**
@@ -94,6 +95,7 @@ public class EasyQueryOptionBuilder {
      * mysql将insert ignore语法转成ON DUPLICATE KEY UPDATE 主键 = 主键
      */
     private  boolean mysqlInsertIgnoreToUpdateKey;
+    private TrackModeEnum trackMode;
 
 
     public EasyQueryOptionBuilder() {
@@ -130,6 +132,7 @@ public class EasyQueryOptionBuilder {
         this.defaultCondition = DefaultConditionEnum.LIKE;
         this.selectAutoIncludeTable = SelectAutoIncludeTableEnum.THROW;
         this.mysqlInsertIgnoreToUpdateKey = false;
+        this.trackMode = TrackModeEnum.ENTITY_ONLY;
     }
 
     public void setDeleteThrowError(boolean deleteThrowError) {
@@ -300,6 +303,10 @@ public class EasyQueryOptionBuilder {
         this.mysqlInsertIgnoreToUpdateKey = mysqlInsertIgnoreToUpdateKey;
     }
 
+    public void setTrackMode(TrackModeEnum trackMode) {
+        this.trackMode = trackMode;
+    }
+
     public EasyQueryOption build() {
         return new EasyQueryOption(this.deleteThrowError,
                 this.insertStrategy,
@@ -335,6 +342,7 @@ public class EasyQueryOptionBuilder {
                 this.maxInClauseSize,
                 this.defaultCondition,
                 this.selectAutoIncludeTable,
-                this.mysqlInsertIgnoreToUpdateKey);
+                this.mysqlInsertIgnoreToUpdateKey,
+                this.trackMode);
     }
 }

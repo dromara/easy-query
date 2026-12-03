@@ -1,19 +1,14 @@
 package com.easy.query.core.basic.extension.track;
 
-import com.easy.query.core.basic.extension.conversion.ValueConverter;
 import com.easy.query.core.exception.EasyQueryException;
-import com.easy.query.core.metadata.ColumnMetadata;
 import com.easy.query.core.metadata.EntityMetadata;
 import com.easy.query.core.metadata.EntityMetadataManager;
-import com.easy.query.core.util.EasyBeanUtil;
 import com.easy.query.core.util.EasyClassUtil;
 import com.easy.query.core.util.EasyMapUtil;
-import com.easy.query.core.util.EasyObjectUtil;
 import com.easy.query.core.util.EasyStringUtil;
 import com.easy.query.core.util.EasyTrackUtil;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
@@ -24,11 +19,13 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public class DefaultTrackContext implements TrackContext {
     private final EntityMetadataManager entityMetadataManager;
+    private final EntityStateFactory entityStateFactory;
     private int beginCount = 0;
     private final ConcurrentHashMap<Class<?>, ConcurrentHashMap<String, EntityState>> trackEntityMap = new ConcurrentHashMap<>();
 
-    public DefaultTrackContext(EntityMetadataManager entityMetadataManager) {
+    public DefaultTrackContext(EntityMetadataManager entityMetadataManager, EntityStateFactory entityStateFactory) {
         this.entityMetadataManager = entityMetadataManager;
+        this.entityStateFactory = entityStateFactory;
     }
 
     @Override
@@ -108,7 +105,7 @@ public class DefaultTrackContext implements TrackContext {
             return originalEntityState;
         } else {
             Object original = EasyTrackUtil.createAndCopyValue(entity, entityMetadata);
-            EntityState entityState = new EntityState(entityMetadata, trackKey, original, entity);
+            EntityState entityState = entityStateFactory.create(entityMetadata, trackKey, original, entity, isQuery);
             entityStateMap.putIfAbsent(trackKey, entityState);
             return entityState;
         }

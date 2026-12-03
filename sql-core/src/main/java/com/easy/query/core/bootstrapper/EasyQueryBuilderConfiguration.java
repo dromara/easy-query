@@ -30,7 +30,9 @@ import com.easy.query.core.basic.extension.print.DefaultJdbcSQLPrinter;
 import com.easy.query.core.basic.extension.print.JdbcSQLPrinter;
 import com.easy.query.core.basic.extension.schema.DefaultRuntimeSchemaProvider;
 import com.easy.query.core.basic.extension.schema.RuntimeSchemaProvider;
+import com.easy.query.core.basic.extension.track.DefaultEntityStateFactory;
 import com.easy.query.core.basic.extension.track.DefaultTrackManager;
+import com.easy.query.core.basic.extension.track.EntityStateFactory;
 import com.easy.query.core.basic.extension.track.TrackManager;
 import com.easy.query.core.basic.jdbc.conn.ConnectionManager;
 import com.easy.query.core.basic.jdbc.conn.EasyConnectionFactory;
@@ -192,6 +194,7 @@ public class EasyQueryBuilderConfiguration {
                 .replaceService(SQLExpressionInvokeFactory.class, DefaultSQLExpressionInvokeFactory.class)
                 .replaceService(ExpressionBuilderFactory.class, DefaultEasyExpressionBuilderFactory.class)
                 .replaceService(SQLClientApiFactory.class, DefaultSQLClientApiFactory.class)
+                .replaceService(EntityStateFactory.class, DefaultEntityStateFactory.class)
                 .replaceService(TrackManager.class, DefaultTrackManager.class)
                 .replaceService(EasyPageResultProvider.class, DefaultEasyPageResultProvider.class)
                 .replaceService(EasyPrepareParser.class, DefaultEasyPrepareParser.class)

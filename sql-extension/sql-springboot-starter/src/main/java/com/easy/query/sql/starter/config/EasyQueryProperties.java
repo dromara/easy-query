@@ -7,6 +7,7 @@ import com.easy.query.core.enums.IncludeLimitModeEnum;
 import com.easy.query.core.enums.SQLExecuteStrategyEnum;
 import com.easy.query.core.enums.SelectAutoIncludeTableEnum;
 import com.easy.query.core.enums.ShardingQueryInTransactionEnum;
+import com.easy.query.core.enums.TrackModeEnum;
 import com.easy.query.core.enums.sharding.ConnectionModeEnum;
 import com.easy.query.sql.starter.option.DatabaseEnum;
 import com.easy.query.sql.starter.option.MapKeyConversionEnum;
@@ -39,6 +40,10 @@ public class EasyQueryProperties {
     private MapKeyConversionEnum mapKeyConversion = MapKeyConversionEnum.DEFAULT;
     private SQLExecuteStrategyEnum insertStrategy = SQLExecuteStrategyEnum.ONLY_NOT_NULL_COLUMNS;
     private SQLExecuteStrategyEnum updateStrategy = SQLExecuteStrategyEnum.ALL_COLUMNS;
+    /**
+     * 追踪模式默认ENTITY_ONLY
+     */
+    private TrackModeEnum trackMode = TrackModeEnum.ENTITY_ONLY;
     private ConnectionModeEnum connectionMode = ConnectionModeEnum.SYSTEM_AUTO;
     private ShardingQueryInTransactionEnum shardingQueryInTransaction = ShardingQueryInTransactionEnum.SERIALIZABLE;
     /**
@@ -224,6 +229,14 @@ public class EasyQueryProperties {
 
     public void setUpdateStrategy(SQLExecuteStrategyEnum updateStrategy) {
         this.updateStrategy = updateStrategy;
+    }
+
+    public TrackModeEnum getTrackMode() {
+        return trackMode;
+    }
+
+    public void setTrackMode(TrackModeEnum trackMode) {
+        this.trackMode = trackMode;
     }
 
 

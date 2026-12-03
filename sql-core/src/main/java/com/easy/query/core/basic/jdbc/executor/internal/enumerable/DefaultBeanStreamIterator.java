@@ -33,9 +33,11 @@ import com.easy.query.core.util.EasyTrackUtil;
 import java.sql.ResultSetMetaData;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 
 /**
  * create time 2023/7/31 16:08
@@ -51,6 +53,7 @@ public class DefaultBeanStreamIterator<T> extends AbstractMapToStreamIterator<T>
     protected RelationExtraMetadata relationExtraMetadata;
     protected Map<String, ColumnReader> resultValueConverterMap;
     protected List<NavigateMetadata> includes;
+    protected Set<String> queryColumns;
 
     public DefaultBeanStreamIterator(ExecutorContext context, StreamResultSet streamResult, ResultMetadata<T> resultMetadata) throws SQLException {
         super(context, streamResult, resultMetadata);
@@ -70,9 +73,12 @@ public class DefaultBeanStreamIterator<T> extends AbstractMapToStreamIterator<T>
             relationExtraMetadata.clearRow();
         }
         this.resultValueConverterMap = context.getExpressionContext().getResultValueConverterMap(false);
-        this.dataReader = getColumnDataReader(rsmd);
         this.trackBean = EasyTrackUtil.trackBean(context, resultMetadata.getResultClass());
         this.trackManager = trackBean ? context.getRuntimeContext().getTrackManager() : null;
+        if (trackBean) {
+            this.queryColumns = new LinkedHashSet<>();
+        }
+        this.dataReader = getColumnDataReader(rsmd);
     }
 
     @Override
@@ -83,11 +89,11 @@ public class DefaultBeanStreamIterator<T> extends AbstractMapToStreamIterator<T>
         }
         if (trackBean && bean != null) {
             EntityState entityState = trackManager.getCurrentTrackContext().addQueryTracking(bean);
+            entityState.mergeQueryColumns(bean, queryColumns);
             entityState.setAppendIncludes(includes);
             Object entityStateCurrentValue = entityState.getCurrentValue();
-            //todo track后续改成key+columns
             if (entityStateCurrentValue != bean) {//没有附加成功应该返回之前被追加的数据而不是最新查询的数据
-                log.warn("!!!!!!!!!!current object:["+EasyClassUtil.getSimpleName(bean.getClass())+"] tracked,return the traced object instead of the current querying object,track key:" + entityState.getTrackKey()+"!!!!!!!!!!");
+//                log.warn("!!!!!!!!!!current object:["+EasyClassUtil.getSimpleName(bean.getClass())+"] tracked,return the traced object instead of the current querying object,track key:" + entityState.getTrackKey()+"!!!!!!!!!!");
                 return EasyObjectUtil.typeCastNullable(entityStateCurrentValue);
             }
         }
@@ -130,6 +136,9 @@ public class DefaultBeanStreamIterator<T> extends AbstractMapToStreamIterator<T>
                     dataReader = reader;
                 }
                 continue;
+            }
+            if (queryColumns != null && resultColumnMetadata.getColumnMetadata() != null) {
+                queryColumns.add(resultColumnMetadata.getPropertyName());
             }
             if (PartResult.class.isAssignableFrom(resultMetadata.getResultClass())) {
                 dataReader = new BeanDataReader(dataReader, new PartByPropertyDataReader(resultColumnMetadata));

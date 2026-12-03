@@ -6,6 +6,7 @@ import com.easy.query.core.enums.IncludeLimitModeEnum;
 import com.easy.query.core.enums.SQLExecuteStrategyEnum;
 import com.easy.query.core.enums.SelectAutoIncludeTableEnum;
 import com.easy.query.core.enums.ShardingQueryInTransactionEnum;
+import com.easy.query.core.enums.TrackModeEnum;
 import com.easy.query.core.enums.sharding.ConnectionModeEnum;
 import com.easy.query.solon.integration.option.DatabaseEnum;
 import com.easy.query.solon.integration.option.MapKeyConversionEnum;
@@ -37,6 +38,7 @@ public class SolonEasyQueryProperties {
     private final static MapKeyConversionEnum mapKeyConversion = MapKeyConversionEnum.DEFAULT;
     private final static SQLExecuteStrategyEnum insertStrategy = SQLExecuteStrategyEnum.ONLY_NOT_NULL_COLUMNS;
     private final static SQLExecuteStrategyEnum updateStrategy = SQLExecuteStrategyEnum.ALL_COLUMNS;
+    private final static TrackModeEnum trackMode = TrackModeEnum.ENTITY_ONLY;
     private final static ConnectionModeEnum connectionMode = ConnectionModeEnum.SYSTEM_AUTO;
     private final static ShardingQueryInTransactionEnum shardingQueryInTransaction = ShardingQueryInTransactionEnum.SERIALIZABLE;
     private final static EntityMappingStrategyEnum mappingStrategy = EntityMappingStrategyEnum.PROPERTY_FIRST;
@@ -298,6 +300,18 @@ public class SolonEasyQueryProperties {
                     return SQLExecuteStrategyEnum.ONLY_NOT_NULL_COLUMNS;
                 case "only_null_columns":
                     return SQLExecuteStrategyEnum.ONLY_NULL_COLUMNS;
+            }
+            return null;
+        });
+    }
+
+    public TrackModeEnum getTrackMode() {
+        return getOrDef("track-mode", trackMode, v -> {
+            switch (v) {
+                case "entity_only":
+                    return TrackModeEnum.ENTITY_ONLY;
+                case "entity_columns":
+                    return TrackModeEnum.ENTITY_COLUMNS;
             }
             return null;
         });

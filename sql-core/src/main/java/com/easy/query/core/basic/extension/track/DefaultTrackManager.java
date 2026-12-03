@@ -12,17 +12,19 @@ import com.easy.query.core.exception.EasyQueryException;
 public class DefaultTrackManager implements TrackManager {
     private final ThreadLocal<TrackContext> threadTC = ThreadLocal.withInitial(() -> null);
     private final EntityMetadataManager entityMetadataManager;
+    private final EntityStateFactory entityStateFactory;
 
-    public DefaultTrackManager(EntityMetadataManager entityMetadataManager) {
+    public DefaultTrackManager(EntityMetadataManager entityMetadataManager, EntityStateFactory entityStateFactory) {
 
         this.entityMetadataManager = entityMetadataManager;
+        this.entityStateFactory = entityStateFactory;
     }
 
     @Override
     public void begin() {
         TrackContext trackContext = threadTC.get();
         if (trackContext == null) {
-            trackContext = new DefaultTrackContext(entityMetadataManager);
+            trackContext = new DefaultTrackContext(entityMetadataManager, entityStateFactory);
             threadTC.set(trackContext);
         }
         trackContext.begin();
