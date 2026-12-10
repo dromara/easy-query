@@ -3,6 +3,7 @@ package com.easy.query.core.proxy.sql;
 import com.easy.query.core.common.tuple.MergeTuple2;
 import com.easy.query.core.expression.lambda.SQLFuncExpression1;
 import com.easy.query.core.proxy.PropTypeColumn;
+import com.easy.query.core.proxy.grouping.proxy.GroupingAnyProxy;
 import com.easy.query.core.proxy.grouping.proxy.Grouping10Proxy;
 import com.easy.query.core.proxy.grouping.proxy.Grouping11Proxy;
 import com.easy.query.core.proxy.grouping.proxy.Grouping12Proxy;
@@ -19,6 +20,8 @@ import com.easy.query.core.proxy.grouping.proxy.Grouping7Proxy;
 import com.easy.query.core.proxy.grouping.proxy.Grouping8Proxy;
 import com.easy.query.core.proxy.grouping.proxy.Grouping9Proxy;
 
+import java.util.Arrays;
+
 /**
  * create time 2023/12/29 10:39
  * 文件说明
@@ -26,6 +29,10 @@ import com.easy.query.core.proxy.grouping.proxy.Grouping9Proxy;
  * @author xuejiaming
  */
 public class GroupKeys {
+    public static <TGroupTable> SQLFuncExpression1<TGroupTable, GroupingAnyProxy<TGroupTable>> ofAny(PropTypeColumn<?>... keys) {
+        return o -> new GroupingAnyProxy<>(Arrays.asList(keys), o);
+    }
+
     public static <TKey1Proxy extends PropTypeColumn<TKey1>, TKey1, TGroupTable> SQLFuncExpression1<TGroupTable, Grouping1Proxy<TKey1Proxy, TKey1, TGroupTable>> of(TKey1Proxy key1Proxy) {
         return o -> new Grouping1Proxy<>(key1Proxy, o);
     }

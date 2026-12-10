@@ -8,6 +8,7 @@ import com.easy.query.core.basic.api.database.DatabaseCodeFirst;
 import com.easy.query.core.expression.builder.core.NotNullOrEmptyValueFilter;
 import com.easy.query.core.migration.data.ColumnMigrationData;
 import com.easy.query.core.migration.data.TableMigrationData;
+import com.easy.query.core.proxy.PropTypeColumn;
 import com.easy.query.core.proxy.core.draft.Draft3;
 import com.easy.query.core.proxy.core.draft.Draft4;
 import com.easy.query.core.proxy.sql.GroupKeys;
@@ -267,6 +268,50 @@ public class H2QueryTest extends H2BaseTest {
         Assert.assertEquals(0, BigDecimal.valueOf(21.1).compareTo(draft.getValue2()));
         Assert.assertEquals(0, BigDecimal.valueOf(44.2).compareTo(draft.getValue3()));
         Assert.assertEquals(0, BigDecimal.valueOf(11.05).compareTo(draft.getValue4()));
+    }
+
+    @Test
+    public void groupKeysOfAny() {
+        List<Draft4<String, Integer, String, Long>> drafts = easyEntityQuery.queryable(ALLTYPE.class)
+                .whereById("123xxxxxxx1qq")
+                .groupBy(t -> {
+                    PropTypeColumn<?>[] keys = new PropTypeColumn<?>[]{
+                            t.id(),
+                            t.numberDecimal(),
+                            t.numberFloat(),
+                            t.numberDouble(),
+                            t.numberShort(),
+                            t.numberInteger(),
+                            t.numberLong(),
+                            t.numberByte(),
+                            t.timeLocalDateTime(),
+                            t.timeLocalDate(),
+                            t.timeLocalTime(),
+                            t.onlyDate(),
+                            t.sqlDate(),
+                            t.onlyTime(),
+                            t.enable(),
+                            t.value().concat("_group")
+                    };
+                    return GroupKeys.ofAny(keys);
+                })
+                .select(group -> {
+                    Assert.assertEquals(16, group.getKeys().size());
+                    Assert.assertSame(group.getKeys().get(15), group.keyAt(15));
+                    return Select.DRAFT.of(
+                            group.<String>keyAt(0),
+                            group.<Integer>keyAt(5),
+                            group.<String>keyAt(15),
+                            group.count()
+                    );
+                }).toList();
+
+        Assert.assertEquals(1, drafts.size());
+        Draft4<String, Integer, String, Long> draft = drafts.get(0);
+        Assert.assertEquals("123xxxxxxx1qq", draft.getValue1());
+        Assert.assertEquals(Integer.valueOf(33), draft.getValue2());
+        Assert.assertEquals("3322_group", draft.getValue3());
+        Assert.assertEquals(Long.valueOf(1), draft.getValue4());
     }
 
     @Test
