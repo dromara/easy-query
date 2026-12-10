@@ -175,7 +175,7 @@ public interface ColumnNumberFunctionAvailable<TProperty> extends ColumnObjectFu
     }
 
     default NumberFilterTypeExpression<BigDecimal> sumBigDecimal() {
-        return sum(false);
+        return sumBigDecimal(false);
     }
 
     default NumberFilterTypeExpression<BigDecimal> sumBigDecimal(boolean distinct) {
@@ -481,7 +481,7 @@ public interface ColumnNumberFunctionAvailable<TProperty> extends ColumnObjectFu
                 PropTypeColumn.acceptAnyValue(o, this);
                 PropTypeColumn.acceptAnyValue(o, other);
             }, NumberCalcEnum.NUMBER_ADD);
-        }, getPropertyType());
+        }, BigDecimal.class);
     }
 
     default <TOtherProperty extends Number> NumberTypeExpression<BigDecimal> add(TOtherProperty constant) {
@@ -501,7 +501,7 @@ public interface ColumnNumberFunctionAvailable<TProperty> extends ColumnObjectFu
                 PropTypeColumn.acceptAnyValue(o, this);
                 PropTypeColumn.acceptAnyValue(o, other);
             }, NumberCalcEnum.NUMBER_SUBTRACT);
-        }, getPropertyType());
+        }, BigDecimal.class);
     }
 
     default <TOtherProperty extends Number> NumberTypeExpression<BigDecimal> subtract(TOtherProperty constant) {
@@ -521,7 +521,7 @@ public interface ColumnNumberFunctionAvailable<TProperty> extends ColumnObjectFu
                 PropTypeColumn.acceptAnyValue(o, this);
                 PropTypeColumn.acceptAnyValue(o, other);
             }, NumberCalcEnum.NUMBER_MULTIPLY);
-        }, getPropertyType());
+        }, BigDecimal.class);
     }
 
     default <TOtherProperty extends Number> NumberTypeExpression<BigDecimal> multiply(TOtherProperty constant) {
@@ -541,7 +541,7 @@ public interface ColumnNumberFunctionAvailable<TProperty> extends ColumnObjectFu
                 PropTypeColumn.acceptAnyValue(o, this);
                 PropTypeColumn.acceptAnyValue(o, other);
             }, NumberCalcEnum.NUMBER_DIVIDE);
-        }, getPropertyType());
+        }, BigDecimal.class);
     }
 
     default <TOtherProperty extends Number> NumberTypeExpression<BigDecimal> divide(TOtherProperty constant) {

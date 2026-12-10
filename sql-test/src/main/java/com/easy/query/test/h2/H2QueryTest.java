@@ -8,6 +8,10 @@ import com.easy.query.core.basic.api.database.DatabaseCodeFirst;
 import com.easy.query.core.expression.builder.core.NotNullOrEmptyValueFilter;
 import com.easy.query.core.migration.data.ColumnMigrationData;
 import com.easy.query.core.migration.data.TableMigrationData;
+import com.easy.query.core.proxy.core.draft.Draft3;
+import com.easy.query.core.proxy.core.draft.Draft4;
+import com.easy.query.core.proxy.sql.GroupKeys;
+import com.easy.query.core.proxy.sql.Select;
 import com.easy.query.test.entity.MultiPrimaryEntity;
 import com.easy.query.test.entity.Topic;
 import com.easy.query.test.h2.domain.ALLTYPE;
@@ -226,6 +230,43 @@ public class H2QueryTest extends H2BaseTest {
         Assert.assertEquals(alltype1.getNumberLongBasic(), alltype.getNumberLongBasic());
         Assert.assertEquals(alltype1.getNumberByteBasic(), alltype.getNumberByteBasic());
         Assert.assertEquals(alltype1.isEnableBasic(), alltype.isEnableBasic());
+    }
+
+    @Test
+    public void sumBigDecimalResultType() {
+        List<Draft3<String, BigDecimal, BigDecimal>> drafts = easyEntityQuery.queryable(ALLTYPE.class)
+                .whereById("123xxxxxxx1qq")
+                .groupBy(t -> GroupKeys.of(t.value()))
+                .select(group -> Select.DRAFT.of(
+                        group.key1(),
+                        group.groupTable().numberDouble().sumBigDecimal(),
+                        group.groupTable().numberInteger().sumBigDecimal()
+                )).toList();
+
+        Assert.assertEquals(1, drafts.size());
+        Draft3<String, BigDecimal, BigDecimal> draft = drafts.get(0);
+        Assert.assertEquals("3322", draft.getValue1());
+        Assert.assertEquals(0, BigDecimal.valueOf(22.1).compareTo(draft.getValue2()));
+        Assert.assertEquals(0, BigDecimal.valueOf(33).compareTo(draft.getValue3()));
+    }
+
+    @Test
+    public void numberCalcResultType() {
+        List<Draft4<BigDecimal, BigDecimal, BigDecimal, BigDecimal>> drafts = easyEntityQuery.queryable(ALLTYPE.class)
+                .whereById("123xxxxxxx1qq")
+                .select(t -> Select.DRAFT.of(
+                        t.numberDouble().add(1),
+                        t.numberDouble().subtract(1),
+                        t.numberDouble().multiply(2),
+                        t.numberDouble().divide(2)
+                )).toList();
+
+        Assert.assertEquals(1, drafts.size());
+        Draft4<BigDecimal, BigDecimal, BigDecimal, BigDecimal> draft = drafts.get(0);
+        Assert.assertEquals(0, BigDecimal.valueOf(23.1).compareTo(draft.getValue1()));
+        Assert.assertEquals(0, BigDecimal.valueOf(21.1).compareTo(draft.getValue2()));
+        Assert.assertEquals(0, BigDecimal.valueOf(44.2).compareTo(draft.getValue3()));
+        Assert.assertEquals(0, BigDecimal.valueOf(11.05).compareTo(draft.getValue4()));
     }
 
     @Test
