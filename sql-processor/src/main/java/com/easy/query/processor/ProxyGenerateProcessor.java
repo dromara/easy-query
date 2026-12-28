@@ -418,6 +418,9 @@ public class ProxyGenerateProcessor extends AbstractProcessor {
                 String docComment = elementUtils.getDocComment(fieldElement);
                 String fieldName =  aptFileCompiler.getEntityClassName();
                 FieldComment fieldComment = getFiledComment(docComment, fieldName, propertyName);
+                if (fieldElement.getAnnotation(Deprecated.class) != null) {
+                    fieldComment.proxyComment += "\n    @Deprecated";
+                }
                 PropertyColumn propertyColumn = getPropertyColumn(fieldGenericType, anyType);
                 aptFileCompiler.addImports(propertyColumn.getImport());
 
