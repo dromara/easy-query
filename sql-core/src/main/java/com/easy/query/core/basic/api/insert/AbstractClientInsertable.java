@@ -168,7 +168,7 @@ public abstract class AbstractClientInsertable<T> implements ClientInsertable<T>
             for (TEntity trackEntity : entities) {
                 String trackKey = EasyTrackUtil.getTrackKey(entityMetadata, trackEntity);
                 if(trackKey!=null){
-                    trackContext.addQueryTracking(trackEntity);
+                    trackContext.addTracking(trackEntity);
                 }
             }
         }
