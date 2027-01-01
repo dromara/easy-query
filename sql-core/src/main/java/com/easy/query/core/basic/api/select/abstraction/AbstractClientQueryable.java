@@ -17,6 +17,7 @@ import com.easy.query.core.metadata.TreeDeepItem;
 import com.easy.query.core.metadata.TreeSelfTargetItem;
 import com.easy.query.core.util.EasyArrayUtil;
 import org.jetbrains.annotations.NotNull;
+import com.easy.query.core.annotation.Configure;
 import com.easy.query.core.api.dynamic.executor.query.ConfigureArgument;
 import com.easy.query.core.api.dynamic.executor.sort.ObjectSortQueryExecutor;
 import com.easy.query.core.api.dynamic.sort.ObjectSort;
@@ -927,6 +928,7 @@ public abstract class AbstractClientQueryable<T1> implements ClientQueryable<T1>
     @Override
     public <TR> ClientQueryable<TR> select(Class<TR> resultClass, EntityMetadata entityMetadata, SQLActionExpression1<ColumnAsSelector<T1, TR>> selectExpression) {
 
+        applyConfigure(resultClass);
         ColumnAsSelector<T1, TR> sqlColumnSelector = getSQLExpressionProvider1().getColumnAsSelector(entityQueryExpressionBuilder.getProjects(), entityMetadata);
         selectExpression.apply(sqlColumnSelector);
         if (EasySQLSegmentUtil.isEmpty(entityQueryExpressionBuilder.getProjects())) {
@@ -949,6 +951,15 @@ public abstract class AbstractClientQueryable<T1> implements ClientQueryable<T1>
             }
         }
         return entityQueryExpressionBuilder.getRuntimeContext().getSQLClientApiFactory().createQueryable(resultClass, entityMetadata, entityQueryExpressionBuilder);
+    }
+
+    private void applyConfigure(Class<?> resultClass) {
+        Configure configure = EasyClassUtil.getCurrentAnnotation(resultClass, Configure.class);
+        if (configure != null) {
+            for (EasyBehaviorEnum behavior : configure.value()) {
+                expressionContext.getBehavior().addBehavior(behavior);
+            }
+        }
     }
 
     /**
@@ -1010,6 +1021,7 @@ public abstract class AbstractClientQueryable<T1> implements ClientQueryable<T1>
     }
 
     protected <TR> void selectAutoInclude0(Class<TR> resultClass, boolean replace) {
+        applyConfigure(resultClass);
         EntityMetadataManager entityMetadataManager = runtimeContext.getEntityMetadataManager();
         EntityMetadata resultEntityMetadata = entityMetadataManager.getEntityMetadata(resultClass);
         EntityTableExpressionBuilder table = getSQLEntityExpressionBuilder().getTable(0);
@@ -1272,6 +1284,7 @@ public abstract class AbstractClientQueryable<T1> implements ClientQueryable<T1>
     }
 
     private <TR> void selectOnly(Class<TR> resultClass) {
+        applyConfigure(resultClass);
         SQLActionExpression1<ColumnAsSelector<T1, TR>> selectExpression = ColumnAsSelector::columnAll;
         ColumnAsSelector<T1, TR> sqlColumnSelector = getSQLExpressionProvider1().getAutoColumnAsSelector(entityQueryExpressionBuilder.getProjects(), resultClass);
         selectExpression.apply(sqlColumnSelector);
